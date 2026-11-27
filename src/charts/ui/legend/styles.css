@@ -1,0 +1,71 @@
+.atelier-chart-legend-top {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "legend" "chart";
+}
+
+.atelier-chart-legend-bottom {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr auto;
+  grid-template-areas: "chart" "legend";
+}
+
+.atelier-chart-legend-left {
+  grid-template-columns: auto 1fr;
+  grid-template-rows: 1fr;
+  grid-template-areas: "legend chart";
+}
+
+.atelier-chart-legend-right {
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 1fr;
+  grid-template-areas: "chart legend";
+}
+
+.atelier-chart-legend {
+  grid-area: legend;
+  display: flex;
+  gap: var(--size-4-2) var(--size-4-4);
+  padding-bottom: var(--size-4-2);
+  padding-inline: var(--size-4-2);
+  align-items: center;
+}
+
+.atelier-chart-legend-top,
+.atelier-chart-legend-bottom {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.atelier-chart-legend-left,
+.atelier-chart-legend-right {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+.atelier-chart-legend-start {
+  justify-content: flex-start;
+}
+
+.atelier-chart-legend-center {
+  justify-content: center;
+}
+
+.atelier-chart-legend-end {
+  justify-content: flex-end;
+}
+
+.atelier-chart-legend-item {
+  display: flex;
+  font-size: var(--font-ui-small);
+  align-items: center;
+  gap: var(--size-2-3);
+}
+
+.atelier-chart-legend-indicator {
+  display: inline-block;
+  width: var(--size-4-3);
+  height: var(--size-4-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+}

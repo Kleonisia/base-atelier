@@ -1,0 +1,105 @@
+.atelier-chart-wrapper {
+  display: grid;
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.atelier-chart-container {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  box-sizing: border-box;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.bases-view[data-view-type="atelier-chart"] {
+  --bases-view-padding: 0;
+
+  scrollbar-gutter: unset;
+}
+
+.atelier-chart-wrapper.atelier-chart-legend-left {
+  grid-template-columns: fit-content(38%) minmax(0, 1fr);
+}
+
+.atelier-chart-wrapper.atelier-chart-legend-right {
+  grid-template-columns: minmax(0, 1fr) fit-content(38%);
+}
+
+.atelier-chart-container:not(.atelier-chart-compact) .atelier-chart-wrapper:is(.atelier-chart-legend-left, .atelier-chart-legend-right) > .atelier-chart-legend {
+  min-width: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+/* The view can be narrow even on a wide iPad or desktop viewport. */
+.atelier-chart-container.atelier-chart-compact {
+  --atelier-chart-compact: 1;
+  height: clamp(200px, 52vh, 330px);
+  height: clamp(200px, 52svh, 330px);
+  min-height: 0;
+  max-height: 330px;
+  flex: 0 0 auto;
+}
+
+.atelier-chart-compact .atelier-chart-wrapper.atelier-chart-legend-top {
+  grid-template: "legend" auto "chart" minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.atelier-chart-compact .atelier-chart-wrapper:is(.atelier-chart-legend-bottom, .atelier-chart-legend-left, .atelier-chart-legend-right) {
+  grid-template: "chart" minmax(0, 1fr) "legend" auto / minmax(0, 1fr);
+}
+
+.atelier-chart-compact .atelier-chart-wrapper > .atelier-chart-legend {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: safe center;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 32px;
+  max-height: 44px;
+  white-space: nowrap;
+  overflow: auto hidden;
+  overscroll-behavior-inline: contain;
+}
+
+.atelier-chart-compact .atelier-chart-legend-item { flex: 0 0 auto; }
+
+.atelier-chart-selection {
+  display: none;
+  min-width: 0;
+  padding: 6px 8px;
+  gap: 6px 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.atelier-chart-compact + .atelier-chart-selection,
+.atelier-chart-selection.atelier-chart-has-selection { display: flex; }
+
+@media (pointer: coarse) {
+  .atelier-chart-selection { display: flex; }
+}
+
+.atelier-chart-selection select {
+  flex: 1 1 10rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.atelier-chart-selection :is(select, button) { min-height: 44px; }
+
+.atelier-chart-readings {
+  flex: 1 1 100%;
+  max-height: 8rem;
+  overflow-y: auto;
+  font-size: var(--font-ui-small);
+  overflow-wrap: anywhere;
+}
+
+.atelier-chart-readings:empty { display: none; }

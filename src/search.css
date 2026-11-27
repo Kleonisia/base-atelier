@@ -1,0 +1,172 @@
+.bases-tag-search {
+  --base-tag-accent: var(--interactive-accent);
+  display: grid;
+  position: relative;
+  gap: 0.65rem;
+  padding: 0.7rem;
+  margin-block: 0.4rem 0.8rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l, 12px);
+  background: var(--background-secondary);
+}
+
+.bases-tag-search [hidden] {
+  display: none;
+}
+
+.bases-tag-search-row,
+.bases-tag-search-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.bases-tag-search-field {
+  display: flex;
+  align-items: center;
+  flex: 1 1 12rem;
+  min-width: 0;
+  gap: 0.55rem;
+  padding-inline: 0.65rem;
+  min-height: 2.35rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 8px);
+  background: var(--background-primary);
+}
+
+.bases-tag-search-field:focus-within {
+  border-color: var(--base-tag-accent);
+}
+
+.bases-tag-search-icon {
+  display: flex;
+  color: var(--text-muted);
+}
+
+.bases-tag-search .bases-tag-search-field input {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-ui-medium);
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  outline: none;
+  background: transparent;
+}
+
+.bases-tag-search .bases-tag-search-match,
+.bases-tag-search .bases-tag-search-apply,
+.bases-tag-search .bases-tag-search-reset {
+  min-height: 2.35rem;
+  margin: 0;
+  padding-inline: 0.75rem;
+  white-space: nowrap;
+  font-size: var(--font-ui-small);
+}
+
+.bases-tag-search .bases-tag-search-reset:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.bases-tag-search .bases-tag-search-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+  min-height: 1.85rem;
+  padding: 0.2rem 0.55rem;
+  margin: 0;
+  border: 1px solid var(--tag-border-color, var(--background-modifier-border));
+  border-radius: 999px;
+  background: var(--tag-background, var(--background-primary));
+  color: var(--tag-color, var(--text-accent));
+  box-shadow: none;
+  font-size: var(--font-ui-small);
+}
+
+.bases-tag-search .bases-tag-search-chip:hover {
+  background: var(--tag-background-hover, var(--background-modifier-hover));
+}
+
+.bases-tag-search-chip span:first-child {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.bases-tag-search-chip span:last-child {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.bases-tag-search-chip svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.bases-tag-search-options {
+  max-height: 16rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.25rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 8px);
+  background: var(--background-primary);
+}
+
+.bases-tag-search-option {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--radius-s, 4px);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  font-size: var(--font-ui-medium);
+}
+
+.bases-tag-search-option:hover,
+.bases-tag-search-option[aria-selected="true"] {
+  background: var(--background-modifier-hover);
+  color: var(--text-accent);
+}
+
+.bases-tag-search-count,
+.bases-tag-search-empty {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.bases-tag-search-count {
+  align-self: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.bases-tag-search-empty {
+  padding: 0.4rem 0.65rem;
+}
+
+.bases-tag-search-error {
+  color: var(--text-error);
+  padding: 0.5rem;
+}
+
+@media (pointer: coarse) {
+  .bases-tag-search-field,
+  .bases-tag-search .bases-tag-search-match,
+  .bases-tag-search .bases-tag-search-apply,
+  .bases-tag-search .bases-tag-search-reset,
+  .bases-tag-search-option {
+    min-height: 2.75rem;
+  }
+
+  .bases-tag-search-option {
+    align-items: center;
+  }
+}

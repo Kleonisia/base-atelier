@@ -1,0 +1,9 @@
+{
+  "id": "base-atelier",
+  "name": "Base Atelier",
+  "version": "1.5.6",
+  "minAppVersion": "1.10.3",
+  "description": "Colorful note cards, local library search, visual layouts, and charts for Bases.",
+  "author": "Roman Burnyshev",
+  "isDesktopOnly": false
+}
